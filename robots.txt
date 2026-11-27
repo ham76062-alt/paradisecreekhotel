@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://paradisecreek.site/sitemap.xml
