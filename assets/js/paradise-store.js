@@ -3,10 +3,11 @@
    localStorage key 'paradise-demo-v1'. The public site reads availability
    from this store at runtime; the values written on the pages are the
    fallback when the store is empty.
-   Room counts and prices here are DEMO placeholders only — Paradise Creek
-   Hotel has not confirmed its room split or any price yet, and the public
-   site never displays a price: every price is confirmed by the hotel on
-   enquiry. Never present the numbers below as fact. */
+   Prices here are the rates set on 2026-11-27 from the hotel's own
+   Booking.com listing (Standard anchored to its Studio rate; the other
+   two are tiers for the hotel to adjust) and they ARE displayed on the
+   public site. Room counts (how many of each type) are still DEMO
+   placeholders — the hotel has not confirmed its room split. */
 (function () {
   'use strict';
 
@@ -14,8 +15,8 @@
   var ACTIVE_STATUSES = ['New', 'Confirmed', 'Completed'];
 
   var ROOM_DEFS = [
-    { id: 'standard', name: 'Standard Room', size: '', bed: '1 queen bed', price: 550, count: 4 },
-    { id: 'deluxe', name: 'Deluxe Room', size: '', bed: '1 king bed', price: 750, count: 3 },
+    { id: 'standard', name: 'Standard Room', size: '\u224830 m\u00b2', bed: '1 queen bed', price: 550, count: 4 },
+    { id: 'deluxe', name: 'Deluxe Room', size: '', bed: '1 large double bed', price: 750, count: 3 },
     { id: 'executive', name: 'Executive Room', size: '', bed: '1 king bed', price: 950, count: 2 }
   ];
 
@@ -57,10 +58,10 @@
     return {
       rooms: ROOM_DEFS.map(function (r) { return { id: r.id, name: r.name, size: r.size, bed: r.bed, price: r.price, count: r.count }; }),
       bookings: [
-        { id: 'demo-b1', guest: 'Ama Serwaa', phone: '024 123 4567', email: 'ama@example.com', room: 'Deluxe Room', roomId: 'deluxe', checkin: plusDays(4), checkout: plusDays(6), nights: 2, guests: '2 adults', requests: '', total: 2226, status: 'Confirmed', sample: true, created: new Date().toISOString() },
-        { id: 'demo-b2', guest: 'Kwame Mensah', phone: '055 234 5678', email: 'kwame@example.com', room: 'Standard Room', roomId: 'standard', checkin: plusDays(7), checkout: plusDays(10), nights: 3, guests: '2 adults, 1 child', requests: 'Quiet room if possible', total: 3339, status: 'New', sample: true, created: new Date().toISOString() },
-        { id: 'demo-b3', guest: 'Efua Boateng', phone: '020 345 6789', email: 'efua@example.com', room: 'Executive Room', roomId: 'executive', checkin: plusDays(-5), checkout: plusDays(-3), nights: 2, guests: '2 adults', requests: '', total: 2226, status: 'Completed', sample: true, created: new Date().toISOString() },
-        { id: 'demo-b4', guest: 'Yaw Owusu', phone: '027 456 7890', email: 'yaw@example.com', room: 'Standard Room', roomId: 'standard', checkin: plusDays(12), checkout: plusDays(15), nights: 3, guests: '2 adults, 2 children', requests: 'Early check-in if possible', total: 3339, status: 'New', sample: true, created: new Date().toISOString() },
+        { id: 'demo-b1', guest: 'Ama Serwaa', phone: '024 123 4567', email: 'ama@example.com', room: 'Deluxe Room', roomId: 'deluxe', checkin: plusDays(4), checkout: plusDays(6), nights: 2, guests: '2 adults', requests: '', total: 1500, status: 'Confirmed', sample: true, created: new Date().toISOString() },
+        { id: 'demo-b2', guest: 'Kwame Mensah', phone: '055 234 5678', email: 'kwame@example.com', room: 'Standard Room', roomId: 'standard', checkin: plusDays(7), checkout: plusDays(10), nights: 3, guests: '2 adults, 1 child', requests: 'Quiet room if possible', total: 1650, status: 'New', sample: true, created: new Date().toISOString() },
+        { id: 'demo-b3', guest: 'Efua Boateng', phone: '020 345 6789', email: 'efua@example.com', room: 'Executive Room', roomId: 'executive', checkin: plusDays(-5), checkout: plusDays(-3), nights: 2, guests: '2 adults', requests: '', total: 1900, status: 'Completed', sample: true, created: new Date().toISOString() },
+        { id: 'demo-b4', guest: 'Yaw Owusu', phone: '027 456 7890', email: 'yaw@example.com', room: 'Standard Room', roomId: 'standard', checkin: plusDays(12), checkout: plusDays(15), nights: 3, guests: '2 adults, 2 children', requests: 'Early check-in if possible', total: 1650, status: 'New', sample: true, created: new Date().toISOString() },
         { id: 'demo-b5', guest: 'Akosua Frimpong', phone: '054 567 8901', email: 'akosua@example.com', room: 'Deluxe Room', roomId: 'deluxe', checkin: plusDays(5), checkout: plusDays(7), nights: 2, guests: '2 adults', requests: '', total: 2226, status: 'Cancelled', sample: true, created: new Date().toISOString() }
       ],
       blocked: {
@@ -93,17 +94,17 @@
         notes: 'Regular guest — always books ahead.',
         tags: [],
         stays: [
-          { bookingId: null, checkin: '2026-10-09', checkout: '2026-10-11', room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 2226, status: 'Completed' },
-          { bookingId: null, checkin: '2026-06-12', checkout: '2026-06-14', room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 2226, status: 'Completed' },
-          { bookingId: null, checkin: '2026-03-06', checkout: '2026-03-08', room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 2226, status: 'Completed' },
-          { bookingId: 'demo-b1', checkin: plusDays(4), checkout: plusDays(6), room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 2226, status: 'Confirmed' }
+          { bookingId: null, checkin: '2026-10-09', checkout: '2026-10-11', room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 1900, status: 'Completed' },
+          { bookingId: null, checkin: '2026-06-12', checkout: '2026-06-14', room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 1900, status: 'Completed' },
+          { bookingId: null, checkin: '2026-03-06', checkout: '2026-03-08', room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 1900, status: 'Completed' },
+          { bookingId: 'demo-b1', checkin: plusDays(4), checkout: plusDays(6), room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 1500, status: 'Confirmed' }
         ] },
       { id: 'g-kwame', sample: true, name: 'Kwame Mensah', phone: '055 234 5678', email: 'kwame@example.com',
         prefs: 'Quiet room if possible; early check-in.',
         notes: 'Business trips, usually midweek.',
         tags: [],
         stays: [
-          { bookingId: null, checkin: '2026-09-18', checkout: '2026-09-20', room: 'Standard Room', roomId: 'standard', nights: 2, total: 2226, status: 'Completed' },
+          { bookingId: null, checkin: '2026-09-18', checkout: '2026-09-20', room: 'Standard Room', roomId: 'standard', nights: 2, total: 1900, status: 'Completed' },
           { bookingId: null, checkin: '2026-05-08', checkout: '2026-05-09', room: 'Standard Room', roomId: 'standard', nights: 1, total: 1113, status: 'Completed' }
         ] },
       { id: 'g-efua', sample: true, name: 'Efua Boateng', phone: '020 345 6789', email: 'efua@example.com',
@@ -111,7 +112,7 @@
         notes: 'First stay was a weekend break.',
         tags: [],
         stays: [
-          { bookingId: 'demo-b3', checkin: plusDays(-5), checkout: plusDays(-3), room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 2226, status: 'Completed' }
+          { bookingId: 'demo-b3', checkin: plusDays(-5), checkout: plusDays(-3), room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 1900, status: 'Completed' }
         ] },
       { id: 'g-yaw', sample: true, name: 'Yaw Owusu', phone: '027 456 7890', email: 'yaw@example.com',
         prefs: 'Always books the Standard Room; 2 kids.',
@@ -128,7 +129,7 @@
         notes: 'Cancelled a booking once; rebooked for December.',
         tags: [],
         stays: [
-          { bookingId: null, checkin: '2026-07-10', checkout: '2026-07-12', room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 2226, status: 'Completed' }
+          { bookingId: null, checkin: '2026-07-10', checkout: '2026-07-12', room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 1900, status: 'Completed' }
         ] },
       { id: 'g-kofi', sample: true, name: 'Kofi Adjei', phone: '055 777 0011', email: '',
         prefs: 'Asks about Les Pavillon.',
@@ -150,10 +151,10 @@
         notes: 'VIP — books every month.',
         tags: ['VIP'],
         stays: [
-          { bookingId: null, checkin: '2026-11-20', checkout: '2026-11-22', room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 2226, status: 'Completed' },
-          { bookingId: null, checkin: '2026-09-11', checkout: '2026-09-13', room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 2226, status: 'Completed' },
-          { bookingId: null, checkin: '2026-07-03', checkout: '2026-07-05', room: 'Standard Room', roomId: 'standard', nights: 2, total: 2226, status: 'Completed' },
-          { bookingId: null, checkin: '2026-05-15', checkout: '2026-05-17', room: 'Standard Room', roomId: 'standard', nights: 2, total: 2226, status: 'Completed' },
+          { bookingId: null, checkin: '2026-11-20', checkout: '2026-11-22', room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 1900, status: 'Completed' },
+          { bookingId: null, checkin: '2026-09-11', checkout: '2026-09-13', room: 'Deluxe Room', roomId: 'deluxe', nights: 2, total: 1900, status: 'Completed' },
+          { bookingId: null, checkin: '2026-07-03', checkout: '2026-07-05', room: 'Standard Room', roomId: 'standard', nights: 2, total: 1900, status: 'Completed' },
+          { bookingId: null, checkin: '2026-05-15', checkout: '2026-05-17', room: 'Standard Room', roomId: 'standard', nights: 2, total: 1900, status: 'Completed' },
           { bookingId: null, checkin: '2026-03-07', checkout: '2026-03-08', room: 'Deluxe Room', roomId: 'deluxe', nights: 1, total: 1113, status: 'Completed' }
         ] }
     ];

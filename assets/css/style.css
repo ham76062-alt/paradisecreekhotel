@@ -85,7 +85,8 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15;color:var(
 .hero-meta b{color:#fff}
 
 /* booking search */
-.search-card{background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border:1px solid rgba(255,255,255,.55);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:38px}
+.search-card{background:rgba(255,255,255,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--ink);border:1px solid rgba(255,255,255,.55);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:38px}
+.search-card .field input,.search-card .field select{background:rgba(255,255,255,.92)}
 .search-card h3{font-size:1.25rem;margin-bottom:4px}
 .search-card p{font-size:.9rem;color:var(--muted);margin-bottom:16px}
 .search-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end}
@@ -412,7 +413,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15;color:var(
 }
 
 /* ---- Hero availability result (inline, under the hero search) ---- */
-.hero-search .hero-result{display:none;margin-top:16px;background:rgba(255,255,255,.94);border-radius:9px;padding:14px 16px;font-size:.96rem;line-height:1.55;text-align:left}
+.hero-search .hero-result{display:none;margin-top:16px;background:rgba(255,255,255,.88);border-radius:9px;padding:14px 16px;font-size:.96rem;line-height:1.55;text-align:left}
 .hero-search .hero-result.show{display:block}
 .hero-search .hero-result.ok{color:#2e6b4f}
 .hero-search .hero-result.no{color:#8a3b2e}
@@ -431,3 +432,21 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15;color:var(
 }
 
 .form-send{margin-top:18px;display:grid;gap:10px}
+
+/* ---- Mobile pass (2026-11-28): keep the phone number in the top bar,
+   and lay cards out one by one with room to scroll ---- */
+@media (max-width:1080px){
+  .topbar .tb-right{display:flex}
+  .topbar .tb-right span:nth-child(2),.topbar .tb-right span:nth-child(3){display:none}
+}
+@media (max-width:860px){
+  .rooms-grid,.fac-grid,.why-grid,.event-grid,.form-grid,.stat-row{grid-template-columns:1fr;gap:30px}
+  .masonry{columns:1}
+  .section{padding:64px 0}
+  .search-card{padding:18px}
+}
+@media (max-width:480px){
+  .topbar .wrap{justify-content:center}
+  .topbar .wrap>span:first-child{display:none}
+  .hero-ctas .btn{width:100%}
+}

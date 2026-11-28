@@ -86,8 +86,8 @@ var PARADISE = {
       /* The demo dashboard store (assets/js/paradise-store.js) records the
          enquiry as "New" for staff — it does not confirm a booking. */
       if (onSuccess) { onSuccess(f); }
-      /* No backend and no WhatsApp: show the enquiry back to the guest with
-         the phone number to call, so they can confirm it with the hotel. */
+      /* No backend: show the enquiry back to the guest; sending by
+         WhatsApp or email follows the PARADISE config below. */
       var sum = form.querySelector('.form-summary');
       if (sum) { sum.innerHTML = buildSummary(f); }
       var fieldsEl = form.querySelector('.form-fields');
@@ -207,7 +207,7 @@ var PARADISE = {
 
   /* ---- Hero availability search -> checks the staff dashboard store,
      then fills the booking form for the room type the visitor picks.
-     No price is shown here: per-room prices are confirmed by the hotel. ---- */
+     Prices shown are the rates set from the hotel's Booking.com listing. ---- */
   var searchForm = document.querySelector('.hero-search');
   if (searchForm) {
     var heroResult = document.getElementById('heroResult');
@@ -260,7 +260,7 @@ var PARADISE = {
         available.forEach(function (r) {
           html += '<button type="button" class="hero-alt" data-hero-room="' + esc(r.name) + '">' +
             esc(r.name) + ' is available from ' + esc(demo.prettyDate(checkin)) + ' to ' + esc(demo.prettyDate(checkout)) +
-            ' (' + nights + nightWord + ') — price to be confirmed by the hotel</button>';
+            ' (' + nights + nightWord + ') — GH\u20b5' + r.price + ' per night</button>';
         });
         showHeroResult('ok', html);
         return;
@@ -340,8 +340,8 @@ var PARADISE = {
       document.body.style.overflow = 'hidden';
     }
     function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
-    figures.forEach(function (fig, i) {
-      fig.addEventListener('click', function () { show(i); });
+    figures.forEach(function (fig) {
+      fig.addEventListener('click', function () { show(visibleFigures().indexOf(fig)); });
     });
     lb.querySelector('.lb-close').addEventListener('click', close);
     lb.querySelector('.lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(current - 1); });
